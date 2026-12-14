@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff0f6">
+<title>For Emma — A Little World of Love</title>
+<style>
+:root{--rose:#d66b95;--rose2:#ef9fbd;--ink:#75495c;--muted:#9b7485;--cream:#fffafc;--pink:#fff0f6;--line:#f4d6e2;--gold:#f2c875}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:var(--pink)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #b84d7c;outline-offset:3px}
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:55px 20px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#fff 0,#ffe9f1 48%,#ffdce9 100%)}
+.hero:before,.hero:after{content:"✿";position:absolute;color:#eaa0bb;opacity:.28;font-size:clamp(90px,18vw,210px)}
+.hero:before{left:-35px;top:4%}
+.hero:after{right:-35px;bottom:3%}
+.wrap{width:min(100% - 36px,1000px);margin:auto}
+.gate-card{position:relative;z-index:2;width:min(100%,510px);padding:clamp(28px,5vw,48px);border:1px solid white;border-radius:32px;background:#ffffffdc;box-shadow:0 24px 70px #a64e7120;backdrop-filter:blur(10px)}
+.eyebrow{font:11px/1.5 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#b77a92}
+h1,h2,h3{font-weight:normal}
+h1{font-size:clamp(44px,9vw,78px);line-height:1.02;color:#bd5b83;margin:12px 0}
+h2{font-size:clamp(32px,6vw,48px);color:#bd5b83;margin:8px 0 14px}
+h3{color:#bd5b83}
+.teddy{font-size:74px;display:inline-block;animation:bob 3.2s ease-in-out infinite}
+.teddy-row{font-size:38px;letter-spacing:8px}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes wishFloat{to{transform:translate(var(--drift),-110vh) rotate(25deg);opacity:0}}
+p{line-height:1.8}
+.muted{color:var(--muted)}
+.password{width:100%;padding:16px 18px;border:1px solid #ecc5d4;border-radius:15px;background:#fff9fc;text-align:center;font-size:16px;color:var(--ink);margin:12px 0 14px}
+.btn{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(135deg,#ed9fbd,#d66b95);color:white;box-shadow:0 9px 22px #c45d862b;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.03)}
+.btn.light{background:white;color:#bd5b83;border:1px solid var(--line);box-shadow:none}
+.err{height:20px;color:#b63868;font:13px Arial,sans-serif}
+#site{display:none}
+.top{min-height:94vh;display:grid;place-items:center;text-align:center;padding:80px 20px;background:linear-gradient(#fff0f7e8,#ffe5efe8),radial-gradient(circle,#fff,#ffdbe8);position:relative;overflow:hidden}
+.top-inner{max-width:760px;position:relative;z-index:1}
+.top h1{font-size:clamp(56px,12vw,104px)}
+.top p{max-width:600px;margin:0 auto 25px}
+.floaties{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.floaty{position:absolute;bottom:-40px;color:#d9799e;opacity:.55;animation:floatUp linear infinite}
+section{padding:86px 0;text-align:center}
+.section-intro{max-width:650px;margin:0 auto 30px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px;margin-top:30px}
+.gift{border:1px solid var(--line);background:#fff;border-radius:25px;padding:25px 20px;box-shadow:0 12px 30px #a94c7012;transition:.25s;cursor:pointer}
+.gift:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 17px 35px #a94c7022}
+.gift-icon{font-size:48px}
+.gift h3{font-size:23px;margin:10px 0 5px}
+.gift p{font:13px/1.6 Arial,sans-serif;color:var(--muted);margin:0}
+.paper{max-width:760px;margin:28px auto 0;padding:clamp(24px,5vw,45px);text-align:left;line-height:2;background:linear-gradient(135deg,#fff,#fff8fb);border:1px solid var(--line);border-radius:26px;box-shadow:0 12px 35px #a94c7012}
+.signature{font-size:23px;font-style:italic;color:#bd5b83}
+.photo-card{background:white;border:1px solid var(--line);border-radius:22px;padding:12px;box-shadow:0 10px 25px #a94c7010}
+.photo-card img{width:100%;height:220px;object-fit:cover;border-radius:15px;background:#ffe5ef}
+.photo-card .caption{padding:10px 4px 4px;color:#a66b84;font:13px Arial,sans-serif}
+.counter{max-width:650px;margin:30px auto 0;padding:35px 20px;background:white;border:1px solid var(--line);border-radius:26px}
+.days{font:clamp(45px,9vw,68px) Georgia,serif;color:#bd5b83;margin:12px 0}
+.cake-card{max-width:650px;margin:30px auto 0;padding:35px 20px;background:white;border:1px solid var(--line);border-radius:26px}
+.cake{font-size:100px;display:block;animation:pulse 2.4s infinite}
+.wish-box{width:100%;min-height:110px;resize:vertical;margin:18px 0 14px;padding:15px 16px;border:1px solid #ecc5d4;border-radius:15px;background:#fff9fc;color:var(--ink);font:16px/1.6 Georgia,'Times New Roman',serif}
+.wish-status{min-height:20px;margin:12px 0 0;color:#b63868;font:13px Arial,sans-serif}
+footer{text-align:center;padding:40px 20px;color:#a77b8c;font-size:13px}
+.modal{position:fixed;inset:0;background:#512438b8;display:none;place-items:center;padding:20px;z-index:10}
+.modal.show{display:grid}
+.modal-card{width:min(100%,490px);background:#fff9fc;border-radius:26px;padding:34px 28px;text-align:center;position:relative;box-shadow:0 20px 70px #34132355}
+.modal-card h3{font-size:29px}
+.close{position:absolute;right:15px;top:10px;border:0;background:none;color:#bd5b83;font-size:27px}
+.music{position:fixed;right:15px;bottom:15px;z-index:5;border:1px solid var(--line);border-radius:99px;background:#fff;padding:12px 17px;color:#bd5b83;box-shadow:0 7px 20px #a94c701b}
+#fx{position:fixed;inset:0;z-index:8;pointer-events:none;display:none}
+@media(max-width:600px){
+section{padding:62px 0}
+.photo-card img{height:180px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div class="hero" id="gate">
+ <div class="floaties" id="gateFloaties"></div>
+ <div class="gate-card">
+  <div class="teddy">🧸</div>
+  <div class="eyebrow">A tiny surprise, made with love</div>
+  <h1>For Emma ♡</h1>
+  <p>Someone who loves you has made a little world just for you. There's a special word that opens the door…</p>
+  <form id="unlockForm">
+   <input class="password" id="password" type="password" placeholder="Enter your secret password" autocomplete="off" aria-label="Password">
+   <button class="btn" type="submit">Unlock my surprise ♡</button>
+   <div class="err" id="error" aria-live="polite"></div>
+  </form>
+  <div class="muted" style="font:12px Arial,sans-serif">A little hint: it's a special word just for you.</div>
+ </div>
+</div>
+
+<!-- BIRTHDAY WEBSITE -->
+<div id="site">
+
+ <header class="top">
+  <div class="floaties" id="heroFloaties"></div>
+  <div class="top-inner">
+   <div class="teddy-row">🧸 🌷 🧸</div>
+   <div class="eyebrow">A whole page, just for you</div>
+   <h1>Happy Birthday,<br>Emma!</h1>
+   <p>Today is about celebrating the wonderful person you are. I wish I could wrap all my love into a thousand little presents and put them right in your hands.</p>
+   <button class="btn" onclick="document.getElementById('presents').scrollIntoView({behavior:'smooth'})">Open your surprises 🎁</button>
+  </div>
+ </header>
+
+ <main>
+
+  <section id="presents">
+   <div class="wrap">
+    <div class="eyebrow">Pick a present</div>
+    <h2>Little gifts for you 🎀</h2>
+    <p class="section-intro">Every box has a little piece of my heart inside. Tap to open them one by one.</p>
+
+    <div class="cards">
+     <article class="gift" onclick="openGift(0)">
+      <div class="gift-icon">💌</div>
+      <h3>A letter for you</h3>
+      <p>Something I want you to know</p>
+     </article>
+
+     <article class="gift" onclick="openGift(1)">
+      <div class="gift-icon">💗</div>
+      <h3>Reasons I adore you</h3>
+      <p>A few things I love about you</p>
+     </article>
+
+     <article class="gift" onclick="openGift(2)">
+      <div class="gift-icon">📸</div>
+      <h3>Our little memories</h3>
+      <p>Moments worth keeping close</p>
+     </article>
+
+     <article class="gift" onclick="openGift(3)">
+      <div class="gift-icon">🌟</div>
+      <h3>One final surprise</h3>
+      <p>Save this one for last</p>
+     </article>
+    </div>
+   </div>
+  </section>
+
+  <section id="loveletter" style="background:#fff8fb">
+   <div class="wrap">
+    <div class="eyebrow">Open when you need a hug</div>
+    <h2>A letter from me 💌</h2>
+
+    <div class="paper" id="letterText">
+     My beautiful Emma,<br><br>
+
+     Happy Birthday, my love. I hope today reminds you how special you are and how much happiness you bring into my life. Even when there's distance between us, you are never far from my thoughts. I wish I could be beside you, hold your hand, see your smile and make this day feel as magical as you deserve.<br><br>
+
+     Thank you for being you — for the little moments, the laughs, the conversations and all the memories we're still making. I hope this next year brings you kindness, adventures, peace and everything your heart has been wishing for.<br><br>
+
+     If I could give you one thing, it would be the ability to see yourself through my eyes: someone precious, beautiful and deeply loved.<br><br>
+
+     <span class="signature">All my love, always ♡</span>
+    </div>
+   </div>
+  </section>
+
+  <section id="memories">
+   <div class="wrap">
+    <div class="eyebrow">Our story</div>
+    <h2>Little moments, big feelings 📷</h2>
+    <p class="section-intro">Three favourite moments, kept together on our little memory wall.</p>
+
+    <div class="cards">
+
+     <div class="photo-card">
+      <img id="photo1" src="photos/12.jpeg" alt="Our favourite memory">
+      <div class="caption">Our favourite memory</div>
+     </div>
+
+     <div class="photo-card">
+      <img id="photo2" src="photos/123.jpeg" alt="A special moment">
+      <div class="caption">A special moment</div>
+     </div>
+
+     <div class="photo-card">
+      <img id="photo3" src="photos/WhatsApp-Image-2026-12-14-at-15.12.46.jpeg" alt="Just us">
+      <div class="caption">Just us</div>
+     </div>
+
+    </div>
+
+   </div>
+  </section>
+
+  <section id="ourdays" style="background:#fff8fb">
+   <div class="wrap">
+    <div class="eyebrow">Since our story began</div>
+    <h2>Our little timeline ♡</h2>
+
+    <div class="counter">
+     <div class="teddy-row">🐻‍❄️ 💞 🐻</div>
+     <h3 style="font-size:24px">Since 23 April 2026</h3>
+     <div class="days" id="days">—</div>
+     <p class="muted">days of knowing you, and so many more memories still to come.</p>
+    </div>
+   </div>
+  </section>
+
+  <section id="birthdaywish">
+   <div class="wrap">
+    <div class="eyebrow">Make a wish</div>
+    <h2>One more birthday hug 🎂</h2>
+
+    <div class="cake-card">
+     <span class="cake">🎂</span>
+     <p>Close your eyes, write your birthday wish, then send it to me.</p>
+     <form id="wishForm" onsubmit="sendWish(event)">
+      <textarea class="wish-box" id="wishText" maxlength="1000" placeholder="Write your wish here..." aria-label="Your birthday wish" required></textarea>
+      <button class="btn" type="submit">Send my wish ✨</button>
+      <div class="wish-status" id="wishStatus" aria-live="polite"></div>
+     </form>
+    </div>
+   </div>
+  </section>
+
+ </main>
+
+ <footer>Made with a million little bits of love, just for Emma ♡</footer>
+
+ <button class="music" id="musicBtn" onclick="toggleMusic()">♫ Play Happy Birthday</button>
+
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeGift()">
+ <div class="modal-card">
+  <button class="close" onclick="closeGift()" aria-label="Close">×</button>
+  <div class="teddy" style="font-size:48px">🧸💗</div>
+  <h3 id="modalTitle"></h3>
+  <p id="modalText"></p>
+  <button class="btn light" onclick="closeGift()">Close with a hug ♡</button>
+ </div>
+</div>
+
+<canvas id="fx"></canvas>
+
+<script>
+
+// ================= EASY PERSONALISATION =================
+
+// Change the password between the quotation marks.
+const SECRET_PASSWORD = "emma";
+
+// Your first-meeting date: year, month (0=January), day.
+const FIRST_MET_DATE = new Date(2026, 3, 23);
+
+// Edit these four messages to make the gifts yours.
+const GIFT_MESSAGES = [
+
+ ["A letter for you 💌",
+ "My love, I hope you always remember that you matter, that you are appreciated, and that you deserve all the beautiful things life can bring. This little page is only a tiny way to remind you how loved you are. ♡"],
+
+ ["Reasons I adore you 💗",
+ "Your smile. Your laugh. The way a simple conversation can make my day. Your little habits. Your kindness. The memories we share. The way you are completely yourself. And a thousand other things I could never fit into one gift."],
+
+ ["Our little memories 📸",
+ "Scroll to our memories section and enjoy our favourite photos. Every picture holds a moment I would happily live again."],
+
+ ["One final surprise 🌟",
+ "Emma, no website could ever fit everything I feel into one page. But if you remember one thing from today, let it be this: you are my favourite kind of magic. Happy Birthday, my love. I can't wait for all the chapters still waiting for us. ❤️"]
+
+];
+
+// =========================================================
+
+document.getElementById("unlockForm").addEventListener("submit",e=>{
+
+ e.preventDefault();
+
+ if(document.getElementById("password").value.trim().toLowerCase()===SECRET_PASSWORD){
+
+  document.getElementById("gate").style.display="none";
+
+  document.getElementById("site").style.display="block";
+
+  updateTimeline();
+
+  if(!timelineTimer)timelineTimer=setInterval(updateTimeline,60000);
+
+  addFloaties("heroFloaties",30);
+
+  window.scrollTo(0,0);
+
+ }else{
+
+  document.getElementById("error").textContent="Not quite, sweetheart. Try your special word again ♡";
+
+ }
+
+});
+
+function openGift(i){
+
+ document.getElementById("modalTitle").textContent=GIFT_MESSAGES[i][0];
+
+ document.getElementById("modalText").textContent=GIFT_MESSAGES[i][1];
+
+ document.getElementById("modal").classList.add("show");
+
+ if(i===3)celebrate(false);
+
+}
+
+function closeGift(){
+
+ document.getElementById("modal").classList.remove("show");
+
+}
+
+function sendWish(event){
+
+ event.preventDefault();
+
+ const wish=document.getElementById("wishText").value.trim();
+
+ if(!wish){
+
+  document.getElementById("wishStatus").textContent="Write your wish before sending it ♡";
+
+  return;
+
+ }
+
+ celebrate(false);
+  showWishHearts();
+
+  document.getElementById("wishStatus").textContent="Your wish is saved! Thank you for sharing it ♡";
+
+  document.getElementById("wishText").value="";
+
+}
+
+function showWishHearts(){
+
+  const hearts=["♡","💗","💖","🌸","✨"];
+
+  for(let i=0;i<32;i++){
+
+   const heart=document.createElement("span");
+
+   heart.textContent=hearts[i%hearts.length];
+
+   heart.style.cssText=`position:fixed;left:${20+Math.random()*60}%;bottom:-30px;z-index:20;font-size:${18+Math.random()*24}px;color:#d66b95;pointer-events:none;animation:wishFloat ${2.2+Math.random()*2}s ease-out forwards;`;
+
+   heart.style.setProperty("--drift",(Math.random()*160-80)+"px");
+
+   document.body.appendChild(heart);
+
+   setTimeout(()=>heart.remove(),4500);
+
+  }
+
+}
+
+function addFloaties(id,count){
+
+ const root=document.getElementById(id);
+
+ const chars=["♡","♥","✿","🌸","✨"];
+
+ for(let i=0;i<count;i++){
+
+  const s=document.createElement("span");
+
+  s.className="floaty";
+
+  s.textContent=chars[i%chars.length];
+
+  s.style.left=Math.random()*100+"%";
+
+  s.style.animationDuration=(9+Math.random()*13)+"s";
+
+  s.style.animationDelay=(-Math.random()*18)+"s";
+
+  s.style.fontSize=(14+Math.random()*18)+"px";
+
+  root.appendChild(s);
+
+ }
+
+}
+
+addFloaties("gateFloaties",25);
+
+let audio=null,musicPlaying=false,musicTimeout=null,note=0,timelineTimer=null;
+
+function updateTimeline(){
+
+ const today=new Date();
+
+ const todayUtc=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());
+
+ const firstMetUtc=Date.UTC(FIRST_MET_DATE.getFullYear(),FIRST_MET_DATE.getMonth(),FIRST_MET_DATE.getDate());
+
+ document.getElementById("days").textContent=Math.max(0,Math.floor((todayUtc-firstMetUtc)/86400000)).toLocaleString();
+
+}
+
+function toggleMusic(){
+
+ if(musicPlaying){
+
+  musicPlaying=false;
+
+  clearTimeout(musicTimeout);
+
+  document.getElementById("musicBtn").textContent="♫ Play Happy Birthday";
+
+  return;
+
+ }
+
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return;
+
+ audio=audio||new AC();
+ audio.resume();
+ musicPlaying=true;
+ document.getElementById("musicBtn").textContent="♫ Pause music";
+ note=0;
+ const beatMs=430;
+ const melody=[
+  [392,1],[392,1],[440,1],[392,1],[523.25,1],[493.88,2],
+  [392,1],[392,1],[440,1],[392,1],[587.33,1],[523.25,2],
+  [392,1],[392,1],[783.99,1],[659.25,1],[523.25,1],[493.88,1],[440,2],
+  [698.46,1],[698.46,1],[659.25,1],[523.25,1],[587.33,1],[523.25,2]
+ ];
+
+ function play(){
+
+  if(!musicPlaying)return;
+
+  const now=audio.currentTime;
+  const [frequency,beats]=melody[note++%melody.length];
+  const duration=beats*beatMs/1000;
+
+  const o=audio.createOscillator();
+
+  const g=audio.createGain();
+
+  o.type="sine";
+
+  o.frequency.value=frequency;
+
+  g.gain.setValueAtTime(.0001,now);
+
+  g.gain.exponentialRampToValueAtTime(.045,now+.04);
+
+  g.gain.exponentialRampToValueAtTime(.0001,now+duration);
+
+  o.connect(g);
+
+  g.connect(audio.destination);
+
+  o.start(now);
+
+  o.stop(now+duration);
+
+  musicTimeout=setTimeout(play,duration*1000);
+
+ }
+
+ play();
+
+}
+
+function playFirecrackerSound(){
+
+ const AC=window.AudioContext||window.webkitAudioContext;
+
+ if(!AC)return;
+
+ audio=audio||new AC();
+
+ audio.resume();
+
+ for(let i=0;i<7;i++){
+
+  const duration=.18;
+
+  const buffer=audio.createBuffer(1,Math.floor(audio.sampleRate*duration),audio.sampleRate);
+
+  const data=buffer.getChannelData(0);
+
+  for(let j=0;j<data.length;j++)data[j]=(Math.random()*2-1)*(1-j/data.length);
+
+  const source=audio.createBufferSource();
+
+  const filter=audio.createBiquadFilter();
+
+  const gain=audio.createGain();
+
+  const start=audio.currentTime+i*.14;
+
+  source.buffer=buffer;
+
+  filter.type="highpass";
+
+  filter.frequency.value=900+Math.random()*900;
+
+  gain.gain.setValueAtTime(.0001,start);
+
+  gain.gain.exponentialRampToValueAtTime(.16,start+.004);
+
+  gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+
+  source.connect(filter);
+
+  filter.connect(gain);
+
+  gain.connect(audio.destination);
+
+  source.start(start);
+
+ }
+
+}
+
+function celebrate(showMessage=true){
+
+ playFirecrackerSound();
+
+ const c=document.getElementById("fx");
+
+ const ctx=c.getContext("2d");
+
+ c.style.display="block";
+
+ c.width=innerWidth;
+
+ c.height=innerHeight;
+
+ let parts=[];
+
+ for(let k=0;k<7;k++){
+
+  const x=Math.random()*c.width;
+
+  const y=Math.random()*c.height*.65;
+
+  for(let i=0;i<42;i++){
+
+   const a=2*Math.PI*i/42;
+
+   const s=1+Math.random()*4;
+
+   parts.push({
+
+    x,y,
+
+    vx:Math.cos(a)*s,
+
+    vy:Math.sin(a)*s,
+
+    life:80
+
+   });
+
+  }
+
+ }
+
+ let frame=0;
+
+ function draw(){
+
+  ctx.clearRect(0,0,c.width,c.height);
+
+  for(const p of parts){
+
+   p.x+=p.vx;
+
+   p.y+=p.vy;
+
+   p.vy+=.025;
+
+   p.life--;
+
+   ctx.globalAlpha=Math.max(0,p.life/80);
+
+   ctx.fillStyle=["#f48fb1","#ffd166","#ffffff","#d66b98"][Math.floor(Math.random()*4)];
+
+   ctx.beginPath();
+
+   ctx.arc(p.x,p.y,2.5,0,Math.PI*2);
+
+   ctx.fill();
+
+  }
+
+  ctx.globalAlpha=1;
+
+  if(++frame<90){
+
+   requestAnimationFrame(draw);
+
+  }else{
+
+   c.style.display="none";
+
+  }
+
+ }
+
+ draw();
+
+ if(showMessage){
+
+  setTimeout(()=>alert("Your wish is on its way, birthday girl! 💗"),200);
+
+ }
+
+}
+
+</script>
+</body>
+</html>
